@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  auto-dev-brain:
+    build: .
+    container_name: auto-dev-brain
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - LOG_LEVEL=info
+      - MEGALLM_API_KEY=${MEGALLM_API_KEY}
+      - MEGALLM_BASE_URL=${MEGALLM_BASE_URL:-https://ai.megallm.io/v1}
+      - MEGALLM_MODEL=${MEGALLM_MODEL:-gpt-4}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    networks:
+      - brain-network
+
+networks:
+  brain-network:
+    driver: bridge

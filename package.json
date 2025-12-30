@@ -1,0 +1,97 @@
+{
+  "name": "auto-dev-brain",
+  "version": "1.0.0",
+  "description": "Brain server dùng MegaLLM để sinh prompt cho Kiro IDE - chạy 24/7",
+  "type": "module",
+  "main": "app/main.js",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index.js",
+    "app": "electron app/main.js",
+    "app:dev": "electron app/main.js --dev",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:win:portable": "electron-builder --win portable",
+    "dist": "electron-builder",
+    "clean": "node scripts/clean.js",
+    "reset-memory": "node scripts/reset-memory.js",
+    "test": "node scripts/test-endpoints.js",
+    "verify": "node scripts/verify-setup.js",
+    "docker:build": "docker build -t auto-dev-brain .",
+    "docker:run": "docker run -d --name auto-dev-brain -p 3000:3000 --env-file .env auto-dev-brain",
+    "docker:stop": "docker stop auto-dev-brain && docker rm auto-dev-brain",
+    "docker:logs": "docker logs -f auto-dev-brain",
+    "compose:up": "docker-compose up -d",
+    "compose:down": "docker-compose down",
+    "compose:logs": "docker-compose logs -f"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "megallm",
+    "kiro",
+    "ide",
+    "automation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "openai": "^4.47.0",
+    "robotjs": "^0.6.0",
+    "screenshot-desktop": "^1.15.0",
+    "uuid": "^9.0.1",
+    "winston": "^3.18.3"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.autodev.brain",
+    "productName": "Auto-Dev Brain",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "files": [
+      "app/**/*",
+      "src/**/*",
+      "config/**/*",
+      "public/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "tools",
+        "to": "tools",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
+  }
+}
